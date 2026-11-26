@@ -274,3 +274,90 @@ export const commandOrder = [
   'kubot ask "what\'s broken?"',
   'kubot diff --since 1h',
 ];
+
+// --- kubox ----------------------------------------------------------------
+// Same rules: outputs mirror the real CLI verbatim, trimmed to fit.
+
+export const kuboxDemos: Record<string, Demo> = {
+  kubox: {
+    cmd: 'kubox',
+    title: 'kubox — 96×32',
+    lines: [
+      [n('Disposable Kubernetes environments for AI agents')],
+      blank,
+      [m('Usage:')],
+      [n('  kubox [command]')],
+      blank,
+      [m('Available Commands:')],
+      [n('  build       Build the slice\'s app image with docker; load it into kind')],
+      [n('  down        Delete an environment and everything in it')],
+      [n('  exec        Run a command inside an environment\'s toolbox pod')],
+      [n('  init        Scaffold a new slice: kubox.yaml + a starter k6 load test')],
+      [n('  list        List live environments')],
+      [n('  mcp         Run as an MCP server over stdio (for AI agents)')],
+      [n('  status      Show one environment\'s status')],
+      [n('  test        Run tests against an environment')],
+      [n('  up          Deploy a slice into a disposable, isolated namespace')],
+      blank,
+      [m('Flags: --kubeconfig, --context, --timeout (default 5m), --version')],
+    ],
+  },
+  'kubox up demo/shop --name fix-42 --ttl 30m': {
+    cmd: 'kubox up demo/shop --name fix-42 --ttl 30m',
+    title: 'kubox — up — 96×32',
+    lines: [
+      [g('Environment "fix-42" ready.')],
+      [m('  namespace:  '), n('kubox-fix-42')],
+      [m('  expires:    '), n('2026-11-25T18:30:00Z')],
+      [m('  services:   '), n('[fix-42 inventory postgres]')],
+      blank,
+      [m('Run a command inside it:')],
+      [n('  kubox exec fix-42 -- <command>')],
+    ],
+  },
+  'kubox test load fix-42 --slice demo/shop --report': {
+    cmd: 'kubox test load fix-42 --slice demo/shop --report',
+    title: 'kubox — test load — 96×32',
+    lines: [
+      [r('Verification: FAIL (environment healthy)')],
+      [n('  environment: kubox-fix-42 (healthy)')],
+      [r('  load: FAIL (45.3s)')],
+      [r('    ✗ threshold http_req_duration_p95_lt_200 not met (value 347)')],
+    ],
+  },
+  'kubox test drill fix-42 --dependency postgres': {
+    cmd: 'kubox test drill fix-42 --dependency postgres',
+    title: 'kubox — test drill — 96×32',
+    lines: [
+      [g('Verification: PASS')],
+      [n('  environment: kubox-fix-42 (healthy)')],
+      [n('  drill:dependency-restart: PASS (41.3s)')],
+      [g('    ✓ dependency restarted in 14s; app recovered 12s after injection')],
+      [g('    ✓ inject                310ms     deleted 1 pod(s) of postgres')],
+      [g('    ✓ dependency_ready      14s       postgres ready again after 14s')],
+      [g('    ✓ app_recovered         12s       app healthy again after 12s')],
+      [g('    ✓ app_replicas_ready    8s        2/2 app replicas available')],
+      [g('    ✓ settle                7s        steady for 5s')],
+    ],
+  },
+  'kubox status fix-42': {
+    cmd: 'kubox status fix-42',
+    title: 'kubox — status — 96×32',
+    lines: [
+      [m('Environment:  '), n('fix-42')],
+      [m('Namespace:   '), n('kubox-fix-42')],
+      [m('Status:      '), n('ready')],
+      [m('Created:     '), n('2026-11-25T15:30:00Z')],
+      [m('Expires:     '), n('2026-11-25T18:30:00Z')],
+      [m('Services:    '), n('fix-42, inventory, postgres')],
+    ],
+  },
+};
+
+export const kuboxCommandOrder = [
+  'kubox',
+  'kubox up demo/shop --name fix-42 --ttl 30m',
+  'kubox test load fix-42 --slice demo/shop --report',
+  'kubox test drill fix-42 --dependency postgres',
+  'kubox status fix-42',
+];

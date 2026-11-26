@@ -1,5 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { SailingKubot } from './SailingKubot';
+import { BranchingKubox, KuboxGlyph } from './BranchingKubox';
+import type { Product } from '../router';
 
 const GhIcon: React.FC = () => (
   <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
@@ -7,17 +9,41 @@ const GhIcon: React.FC = () => (
   </svg>
 );
 
-export const GhPill: React.FC<{ stars?: string | null }> = ({ stars = null }) => (
-  <a className="gh-pill" href="https://github.com/kubotdev/kubot">
-    <span className="gh-left">
-      <GhIcon /> kubot
-    </span>
-    {stars !== null && <span className="gh-stars">★ {stars}</span>}
-  </a>
-);
+const useStars = (repo: string): string | null => {
+  const [stars, setStars] = useState<string | null>(null);
+  useEffect(() => {
+    fetch(`https://api.github.com/repos/${repo}`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((j) => {
+        if (j && typeof j.stargazers_count === 'number') setStars(String(j.stargazers_count));
+      })
+      .catch(() => undefined);
+  }, [repo]);
+  return stars;
+};
 
-export const BrandHero: React.FC = () => {
+export const GhPill: React.FC<{ repo: string }> = ({ repo }) => {
+  const stars = useStars(repo);
   return (
+    <a className="gh-pill" href={`https://github.com/${repo}`}>
+      <span className="gh-left">
+        <GhIcon /> {repo.split('/')[1]}
+      </span>
+      {stars !== null && <span className="gh-stars">★ {stars}</span>}
+    </a>
+  );
+};
+
+export const BrandHero: React.FC<{ product: 'kubot' | 'kubox' }> = ({ product }) =>
+  product === 'kubox' ? (
+    <div className="brand-hero">
+      <BranchingKubox size={200} />
+      <div className="brand-name">
+        <span className="bdot kdot" />
+        kubox
+      </div>
+    </div>
+  ) : (
     <div className="brand-hero">
       <SailingKubot size={200} />
       <div className="brand-name">
@@ -26,33 +52,75 @@ export const BrandHero: React.FC = () => {
       </div>
     </div>
   );
-};
 
-export const Navbar: React.FC = () => {
-  const [stars, setStars] = useState<string | null>(null);
-  useEffect(() => {
-    fetch('https://api.github.com/repos/kubotdev/kubot')
-      .then((r) => (r.ok ? r.json() : null))
-      .then((j) => {
-        if (j && typeof j.stargazers_count === 'number') setStars(String(j.stargazers_count));
-      })
-      .catch(() => undefined);
-  }, []);
+const NavSwitch: React.FC<{ product: Product }> = ({ product }) => (
+  <div className="nav-switch" role="group" aria-label="choose product">
+    <a href="#/kubot" aria-current={product === 'kubot' ? 'page' : undefined}>
+      kubot
+    </a>
+    <a href="#/kubox" aria-current={product === 'kubox' ? 'page' : undefined}>
+      kubox
+    </a>
+  </div>
+);
+
+const NavBrand: React.FC<{ product: Product }> = ({ product }) => {
+  if (product === 'hub') {
+    return (
+      <a className="nav-brand" href="#/" aria-label="kubotdev home">
+        <span className="nav-marks">
+          <img src="./kubot-icon-nobg.png" alt="" width={22} height={22} />
+          <KuboxGlyph size={15} />
+        </span>
+        <span>kubotdev</span>
+      </a>
+    );
+  }
   return (
-    <header className="site-nav">
-      <div className="wrap nav-inner">
-        <a className="nav-brand" href="#top" aria-label="kubot home">
-          <img src="./kubot-icon-nobg.png" alt="kubot" width={24} height={24} />
-          <span>kubot</span>
-        </a>
-        <nav className="nav-links" aria-label="primary">
-          <a href="#how">How it works</a>
-          <a href="#features">Features</a>
-          <a href="#mcp">MCP</a>
-          <a href="https://github.com/kubotdev/kubot/tree/main/docs">Docs</a>
-        </nav>
-        <GhPill stars={stars} />
-      </div>
-    </header>
+    <a className="nav-brand" href="#/" aria-label={`${product} home`}>
+      <img src="./kubot-icon-nobg.png" alt="" width={24} height={24} />
+      {product === 'kubox' && <KuboxGlyph size={14} />}
+      <span>{product}</span>
+    </a>
   );
 };
+
+export const Navbar: React.FC<{ product: Product }> = ({ product }) => (
+  <header className="site-nav">
+    <div className="wrap nav-inner">
+      <NavBrand product={product} />
+      <NavSwitch product={product} />
+      <nav className="nav-links" aria-label="primary">
+        {product === 'hub' ? (
+          <>
+            <a href="https://github.com/kubotdev">GitHub</a>
+            <a href="https://github.com/kubotdev/kubot/tree/main/docs">Docs</a>
+          </>
+        ) : product === 'kubox' ? (
+          <>
+            <a href="#kox-how">How it works</a>
+            <a href="#kox-features">Features</a>
+            <a href="#kox-mcp">MCP</a>
+            <a href="https://github.com/kubotdev/kubox/tree/main/docs">Docs</a>
+          </>
+        ) : (
+          <>
+            <a href="#how">How it works</a>
+            <a href="#features">Features</a>
+            <a href="#mcp">MCP</a>
+            <a href="https://github.com/kubotdev/kubot/tree/main/docs">Docs</a>
+          </>
+        )}
+      </nav>
+      {product === 'hub' ? (
+        <a className="gh-pill" href="https://github.com/kubotdev">
+          <span className="gh-left">
+            <GhIcon /> kubotdev
+          </span>
+        </a>
+      ) : (
+        <GhPill repo={product === 'kubox' ? 'kubotdev/kubox' : 'kubotdev/kubot'} />
+      )}
+    </div>
+  </header>
+);

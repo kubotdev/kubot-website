@@ -375,3 +375,79 @@ footer.site-footer .foot-row {
 footer.site-footer nav { display: flex; gap: 18px; font-size: 12px; justify-content: center; margin-top: 0; flex-wrap: wrap; }
 footer.site-footer nav a { color: var(--faint); text-decoration: none; }
 footer.site-footer nav a:hover { color: var(--ink); }
+
+/* ---------- product switcher (hub / kubot / kubox) ---------- */
+.nav-switch {
+  display: flex; gap: 2px; padding: 2px;
+  border: 1px solid var(--border); border-radius: 6px; background: var(--panel);
+}
+.nav-switch a {
+  font-size: 12px; padding: 3px 10px; border-radius: 4px;
+  color: var(--muted); text-decoration: none;
+}
+.nav-switch a:hover { color: var(--ink); }
+.nav-switch a[aria-current="page"] {
+  background: rgba(255, 255, 255, 0.08); color: var(--ink);
+}
+.nav-marks { display: inline-flex; align-items: center; gap: 6px; }
+@media (max-width: 480px) {
+  .nav-switch a { padding: 3px 7px; font-size: 11.5px; }
+}
+
+/* kubox accent: the brand dot and glyph run green */
+.brand-name .bdot.kdot { background: var(--term-green); }
+.kox-glyph { color: var(--muted); flex-shrink: 0; }
+.kox-glyph circle { fill: currentColor; }
+.kox-glyph path { fill: none; stroke: currentColor; stroke-width: 1.6; }
+
+/* ---------- branching mark (kubot head + git-style branches) ---------- */
+.branching { position: relative; margin: 0 auto; }
+.branching > svg { display: block; }
+.branching img { position: absolute; display: block; }
+.branching .kox-eye { transition: transform 0.12s ease-out; }
+.kox-node-ring { fill: none; stroke-width: 3; }
+.kox-node-ring.ok { stroke: rgba(135, 215, 135, 0.5); }
+.kox-node-ring.bad { stroke: rgba(255, 95, 95, 0.5); }
+.kox-node-dot.ok { fill: #87d787; }
+.kox-node-dot.bad { fill: #ff5f5f; animation: kox-pulse 1.6s ease-in-out infinite; }
+@keyframes kox-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+@media (prefers-reduced-motion: reduce) {
+  .branching .kox-eye { transition: none; }
+  .kox-node-dot.bad { animation: none; }
+}
+
+/* ---------- hub landing ---------- */
+.brand-duo {
+  display: flex; justify-content: center; align-items: flex-end;
+  gap: 56px; padding-top: 48px; flex-wrap: wrap;
+}
+.duo-item { text-align: center; }
+
+.hub-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 20px;
+  margin-top: 8px;
+}
+@media (max-width: 760px) { .hub-grid { grid-template-columns: 1fr; } }
+.hub-card {
+  border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--panel); padding: 24px; text-align: left;
+  display: flex; flex-direction: column;
+}
+.hub-mark { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 15px; }
+.hub-mark img { display: block; }
+.hub-tag { margin: 16px 0 0; font-size: 14.5px; color: var(--ink); font-weight: 700; }
+.hub-desc {
+  margin: 8px 0 0; font-family: var(--sans); font-size: 13.5px;
+  color: var(--muted); line-height: 1.6;
+}
+.hub-bullets { list-style: none; padding: 0; margin: 16px 0 0; flex: 1; }
+.hub-bullets li {
+  font-size: 13px; padding: 7px 0;
+  border-bottom: 1px solid var(--border-soft); color: var(--ink);
+}
+.hub-bullets li::before { content: "→ "; color: var(--term-green); }
+.hub-card .btnrow { margin-top: 20px; }
+
+.install-duo { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 8px; }
+.install-duo h4 { margin: 0 0 14px; font-size: 13px; }
+@media (max-width: 760px) { .install-duo { grid-template-columns: 1fr; } }

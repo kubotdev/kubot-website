@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { demos, commandOrder, type Line } from '../data/demos';
+import { demos, commandOrder, kuboxDemos, kuboxCommandOrder, type Demo, type Line } from '../data/demos';
 
 const renderLine = (line: Line, key: number) => (
   <div key={key}>
@@ -13,14 +13,20 @@ const renderLine = (line: Line, key: number) => (
   </div>
 );
 
-export const TerminalDemo: React.FC = () => {
-  const [active, setActive] = useState('kubot inspect');
-  const demo = demos[active];
+export const TerminalDemo: React.FC<{
+  product?: 'kubot' | 'kubox';
+  initial?: string;
+}> = ({ product = 'kubot', initial }) => {
+  const set: Record<string, Demo> = product === 'kubox' ? kuboxDemos : demos;
+  const order = product === 'kubox' ? kuboxCommandOrder : commandOrder;
+  const repo = product === 'kubox' ? 'kubotdev/kubox' : 'kubotdev/kubot';
+  const [active, setActive] = useState(initial ?? order[0]);
+  const demo = set[active] ?? set[order[0]];
   return (
     <div
       className="terminal"
       role="region"
-      aria-label={`kubot demo terminal, showing ${demo.cmd}`}
+      aria-label={`${product} demo terminal, showing ${demo.cmd}`}
     >
       <div className="term-bar">
         <div className="traffic" aria-hidden="true">
@@ -45,7 +51,7 @@ export const TerminalDemo: React.FC = () => {
         </div>
       </div>
       <div className="term-cmdbar" role="group" aria-label="demo commands">
-        {commandOrder.map((c) => (
+        {order.map((c) => (
           <button key={c} aria-pressed={active === c} onClick={() => setActive(c)}>
             {c}
           </button>
@@ -53,7 +59,7 @@ export const TerminalDemo: React.FC = () => {
       </div>
       <div className="term-foot">
         <span>live demo — type a command above</span>
-        <a href="https://github.com/kubotdev/kubot">see the real CLI →</a>
+        <a href={`https://github.com/${repo}`}>see the real CLI →</a>
       </div>
     </div>
   );

@@ -1,6 +1,13 @@
 import React from 'react';
 
-const features = [
+export interface Feature {
+  n: string;
+  t: string;
+  code: string;
+  d: string;
+}
+
+const features: Feature[] = [
   {
     n: '01',
     t: 'Find broken workloads',
@@ -39,9 +46,9 @@ const features = [
   },
 ];
 
-export const FeatureList: React.FC = () => (
+export const FeatureList: React.FC<{ items?: Feature[] }> = ({ items = features }) => (
   <div className="features">
-    {features.map((f) => (
+    {items.map((f) => (
       <article key={f.n}>
         <div className="n">{f.n}</div>
         <div>
@@ -81,15 +88,18 @@ const capsRight = [
   'MCP support',
 ];
 
-export const CapabilityList: React.FC = () => (
+export const CapabilityList: React.FC<{ left?: string[]; right?: string[] }> = ({
+  left = capsLeft,
+  right = capsRight,
+}) => (
   <div className="corelist">
     <ul>
-      {capsLeft.map((c) => (
+      {left.map((c) => (
         <li key={c}>{c}</li>
       ))}
     </ul>
     <ul>
-      {capsRight.map((c) => (
+      {right.map((c) => (
         <li key={c}>{c}</li>
       ))}
     </ul>
@@ -103,9 +113,9 @@ const why = [
   ['Not just for humans.', 'Built for agents.', 'Deterministic findings over MCP and JSON. The model narrates; kubot provides the facts.'],
 ];
 
-export const WhyKubot: React.FC = () => (
+export const WhyList: React.FC<{ items?: string[][] }> = ({ items = why }) => (
   <div className="why">
-    {why.map(([a, b, d]) => (
+    {items.map(([a, b, d]) => (
       <div key={a}>
         <strong>
           {a} <em>{b}</em>
@@ -115,3 +125,5 @@ export const WhyKubot: React.FC = () => (
     ))}
   </div>
 );
+
+export const WhyKubot: React.FC = () => <WhyList />;
