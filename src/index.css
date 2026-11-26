@@ -417,11 +417,11 @@ footer.site-footer nav a:hover { color: var(--ink); }
 }
 
 /* ---------- hub landing ---------- */
-.brand-duo {
-  display: flex; justify-content: center; align-items: flex-end;
-  gap: 56px; padding-top: 48px; flex-wrap: wrap;
-}
-.duo-item { text-align: center; }
+.brand-plus { color: var(--faint); font-weight: 400; }
+
+/* single mixed mark: kubot head + helm, branches growing beneath */
+.combined { position: relative; margin: 0 auto; }
+.combined > svg { position: absolute; left: 0; top: 0; }
 
 .hub-grid {
   display: grid; grid-template-columns: 1fr 1fr; gap: 20px;

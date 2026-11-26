@@ -1,7 +1,7 @@
 import React from 'react';
 import { Navbar } from '../components/Header';
-import { SailingKubot } from '../components/SailingKubot';
-import { BranchingKubox, KuboxGlyph } from '../components/BranchingKubox';
+import { CombinedMark } from '../components/CombinedMark';
+import { KuboxGlyph } from '../components/BranchingKubox';
 import { InstallBlock } from '../components/InstallBlock';
 import { LoopDiagram } from '../components/KuboxSections';
 import { Footer } from '../components/Misc';
@@ -58,20 +58,14 @@ export const HubPage: React.FC = () => (
   <div id="top">
     <Navbar product="hub" />
     <div className="wrap">
-      <div className="brand-duo">
-        <div className="duo-item">
-          <SailingKubot size={150} />
-          <div className="brand-name">
-            <span className="bdot" />
-            kubot
-          </div>
-        </div>
-        <div className="duo-item">
-          <BranchingKubox size={150} />
-          <div className="brand-name">
-            <span className="bdot kdot" />
-            kubox
-          </div>
+      <div className="brand-hero">
+        <CombinedMark size={330} />
+        <div className="brand-name">
+          <span className="bdot" />
+          kubot
+          <span className="brand-plus"> + </span>
+          <span className="bdot kdot" />
+          kubox
         </div>
       </div>
       <div className="center">
