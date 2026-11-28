@@ -448,6 +448,5 @@ footer.site-footer nav a:hover { color: var(--ink); }
 .hub-bullets li::before { content: "→ "; color: var(--term-green); }
 .hub-card .btnrow { margin-top: 20px; }
 
-.install-duo { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 8px; }
+.install-duo { display: grid; gap: 28px; margin-top: 8px; }
 .install-duo h4 { margin: 0 0 14px; font-size: 13px; }
-@media (max-width: 760px) { .install-duo { grid-template-columns: 1fr; } }
