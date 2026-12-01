@@ -21,11 +21,31 @@ export const KuboxPage: React.FC = () => (
       </div>
     </div>
 
-    <div className="wrap-wide">
-      <div className="wallpaper">
-        <TerminalDemo product="kubox" />
+    <section className="block">
+      <div className="wrap-wide">
+        <div className="secnum">SEE IT IN ACTION</div>
+        <div className="wallpaper" style={{ marginTop: 0 }}>
+          <video
+            src="/kubox-launch3.mp4"
+            autoPlay
+            muted
+            loop
+            controls
+            playsInline
+            style={{ width: '100%', display: 'block', borderRadius: 8 }}
+          />
+        </div>
       </div>
-    </div>
+    </section>
+
+    <section className="block">
+      <div className="wrap-wide">
+        <div className="secnum">COMMANDS</div>
+        <div className="wallpaper" style={{ marginTop: 0 }}>
+          <TerminalDemo product="kubox" />
+        </div>
+      </div>
+    </section>
 
     <main>
       <section className="block" id="kox-install">
